@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Good luck student T</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- <div class="scanlines"></div> -->
+  <div id="terminal">
+    <header class="terminal-header">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+      <span class="terminal-title">&#623;&#592;u&#7433;&#477;s_&#596;l&#592;up&#477;s&#647;&#7433;uos_v1.0.sh</span>
+    </header>
+
+    <main class="terminal-body">
+      <div id="intro-screen" class="screen active">
+        <pre class="ascii-art">
+
+
+
+       _              _                 _             _            _           _     
+   _  /\ \          /\ \              /\ \           /\ \         /\ \        /\ \   
+  /\_\\ \ \        /  \ \            /  \ \         /  \ \       /  \ \      /  \ \  
+ / / / \ \ \      / /\ \ \          / /\ \ \       / /\ \ \     / /\ \ \    / /\ \ \ 
+/ / /   \ \ \     \/_/\ \ \        / / /\ \ \     / / /\ \ \   / / /\ \_\  / / /\ \_\
+\ \ \____\ \ \        / / /       / / /  \ \_\   / / /  \ \_\ / / /_/ / / / /_/_ \/_/
+ \ \________\ \      / / /       / / /    \/_/  / / /   / / // / /__\/ / / /____/\   
+  \/________/\ \    / / /  _    / / /          / / /   / / // / /_____/ / /\____\/   
+            \ \ \  / / /_/\_\  / / /________  / / /___/ / // / /\ \ \  / / /______   
+             \ \_\/ /_____/ / / / /_________\/ / /____\/ // / /  \ \ \/ / /_______\  
+              \/_/\________/  \/____________/\/_________/ \/_/    \_\/\/__________/  
+        _      _        _         _          _            _           _   _          
+       / /\   /\ \     /\_\      / /\       /\ \         /\ \        /\_\/\_\ _      
+      / /  \  \ \ \   / / /     / /  \      \_\ \       /  \ \      / / / / //\_\    
+     / / /\ \__\ \ \_/ / /     / / /\ \__   /\__ \     / /\ \ \    /\ \/ \ \/ / /    
+    / / /\ \___\\ \___/ /     / / /\ \___\ / /_ \ \   / / /\ \_\  /  \____\__/ /     
+    \ \ \ \/___/ \ \ \_/      \ \ \ \/___// / /\ \ \ / /_/_ \/_/ / /\/________/      
+     \ \ \        \ \ \        \ \ \     / / /  \/_// /____/\   / / /\/_// / /       
+ _    \ \ \        \ \ \   _    \ \ \   / / /      / /\____\/  / / /    / / /        
+/_/\__/ / /         \ \ \ /_/\__/ / /  / / /      / / /______ / / /    / / /         
+\ \/___/ /           \ \_\\ \/___/ /  /_/ /      / / /_______\\/_/    / / /          
+ \_____\/             \/_/ \_____\/   \_\/       \/__________/        \/_/           
+
+
+
+
+
+
+                </pre>
+        <div class="typing-container">
+          <p class="typing-text">> Initializing memory...</p>
+          <p class="typing-text delayed-1">> Loading filesystem: /mnt/42/core </p>
+          <p class="typing-text delayed-2">> Error: Segfault detected in 'root_file_1.c'.</p>
+          <p class="typing-text delayed-3">> Critical blocks missing. Manual reconstruction required.</p>
+          <br>
+        </div>
+
+        <button id="start-btn" class="glow-btn">RECOVER DATA</button>
+        <div id="cmatrix-window" class="cmatrix-window">
+          <canvas id="matrix-canvas"></canvas>
+        </div>
+
+        <div id="recovery-progress" class="recovery-container">
+          <div class="recovery-bar-bg">
+            <div id="intro-progress-fill" class="progress-fill"></div>
+          </div>
+          <div id="decryption-text" class="decryption-text"></div>
+        </div>
+      </div>
+
+      <div id="game-screen" class="screen">
+        <div class="challenge-header">
+          <div class="level-indicator">Level: <span id="level-num">1</span>/3</div>
+          <div class="objective" id="objective-text">Fix the error to proceed to the next level.</div>
+        </div>
+        <div class="editor-container">
+          <textarea id="code-editor" spellcheck="false"></textarea>
+        </div>
+        <div class="console">
+          <div id="console-output">> Ready for compilation...</div>
+        </div>
+        <div class="action-bar">
+          <button id="prev-level-btn" class="glow-btn">BACK</button>
+          <button id="compile-btn" class="glow-btn">compile</button>
+          <button id="next-level-btn" class="glow-btn" style="display: none;">NEXT VULNERABILITY</button>
+
+          <div class="tip-container">
+            <button id="tip-btn" class="tip-btn" aria-label="Hint">?</button>
+            <span id="tip-text" class="tip-tooltip"></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="conclusion-screen" class="screen">
+        <div class="terminal-body">
+          <div class="typing-container">
+            <p class="typing-text">> All memory fragments synchronized.</p>
+            <p class="typing-text delayed-1">> Building C script to assemble the retrieved secrets as a Thank you
+              note...</p>
+            <p class="typing-text delayed-2">> Ready for final execution.</p>
+          </div>
+          <div class="assembly-code-container">
+            <pre class="assembly-code">
+int main() {
+    char *first_secret = memory_decoder();
+    char *second_secret = update_seed();
+    char *third_secret = get_field_name_by_index(7);
+
+    printf("%s %s %s mpt !!\n", first_secret, second_secret, third_secret);
+
+    free(first_secret);
+    free(second_secret);
+    return 0;
+}
+            </pre>
+          </div>
+          <div class="final-console">
+            <div id="final-console-output">> Ready to compile...</div>
+          </div>
+          <div class="action-bar centered">
+            <button id="prev-screen-btn" class="glow-btn">BACK</button>
+            <button id="run-final-btn" class="glow-btn">RUN FINAL DATA</button>
+          </div>
+
+          <div id="final-birthday-card" class="birthday-card" style="display: none; margin-top: 50px;">
+
+            <pre class="cake-art">
+                          
+                          (             )
+                  )      (*)           (*)      (
+                 (*)      |             |      (*)
+                  |      |~|           |~|      |
+                 |~|     | |           | |     |~|
+                 | |     | |           | |     | |
+                ,| |a@@@@| |@@@@@@@@@@@| |@@@@a| |.
+           .,a@@@| |@@@@@| |@@@@@@@@@@@| |@@@@@| |@@@@a,.
+         ,a@@@@@@| |@@@@@@@@@@@@.@@@@@@@@@@@@@@| |@@@@@@@a,
+        a@@@@@@@@@@@@@@@@@@@@@' . `@@@@@@@@@@@@@@@@@@@@@@@@a
+        ;`@@@@@@@@@@@@@@@@@@'   .   `@@@@@@@@@@@@@@@@@@@@@';
+        ;@@@`@@@@@@@@@@@@@'     .     `@@@@@@@@@@@@@@@@'@@@;
+        ;@@@;,.aaaaaaaaaa       .       aaaaa,,aaaaaaa,;@@@;
+        ;;@;;;;@@@@@@@@;@      @.@      ;@@@;;;@@@@@@;;;;@@;
+        ;;;;;;;@@@@;@@;;@    @@ . @@    ;;@;;;;@@;@@@;;;;;;;
+        ;;;;;;;;@@;;;;;;;  @@   .   @@  ;;;;;;;;;;;@@;;;;@;;
+        ;;;;;;;;;;;;;;;;;@@     .     @@;;;;;;;;;;;;;;;;@@@;
+    ,%%%;;;;;;;;@;;;;;;;;       .       ;;;;;;;;;;;;;;;;@@;;%%%,
+ .%%%%%%;;;;;;;@@;;;;;;;;     ,%%%,     ;;;;;;;;;;;;;;;;;;;;%%%%%%,
+.%%%%%%%;;;;;;;@@;;;;;;;;   ,%%%%%%%,   ;;;;;;;;;;;;;;;;;;;;%%%%%%%,
+%%%%%%%%`;;;;;;;;;;;;;;;;  %%%%%%%%%%%  ;;;;;;;;;;;;;;;;;;;'%%%%%%%%
+%%%%%%%%%%%%`;;;;;;;;;;;;,%%%%%%%%%%%%%,;;;;;;;;;;;;;;;'%%%%%%%%%%%%
+`%%%%%%%%%%%%%%%%%,,,,,,,%%%%%%%%%%%%%%%,,,,,,,%%%%%%%%%%%%%%%%%%%%'
+  `%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%'
+      `%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%'
+             """"""""""""""`,,,,,,,,,'"""""""""""""""""
+                            `%%%%%%%'
+                             `%%%%%'
+                               %%%
+                              %%%%%
+                           .,%%%%%%%,.
+                      ,%%%%%%%%%%%%%%%%%%%,
+
+            </pre>
+            <p class="celebration-text">Hope you like it, it was not easy to hack into 42's core system to get this
+              done...</p>
+            <button id="restart-btn" class="glow-btn">RESTART SYSTEM</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>

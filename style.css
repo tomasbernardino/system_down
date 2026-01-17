@@ -1,0 +1,507 @@
+:root {
+  --bg-color: #0c0c0c;
+  --terminal-green: #00ff41;
+  --terminal-dim: #008f11;
+  --accent-color: #003b00;
+  --text-color: #d2ffd2;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --border-color: #333;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--terminal-green);
+  font-family: 'JetBrains Mono', monospace;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Scanline Effect */
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%,
+      rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg,
+      rgba(255, 0, 0, 0.06),
+      rgba(0, 255, 0, 0.02),
+      rgba(0, 0, 255, 0.06));
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+#terminal {
+  width: 90%;
+  max-width: 900px;
+  height: 80vh;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 255, 65, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.terminal-header {
+  background: #1a1a1a;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.red {
+  background: #ff5f56;
+}
+
+.yellow {
+  background: #ffbd2e;
+}
+
+.green {
+  background: #27c93f;
+}
+
+.terminal-title {
+  margin-left: 10px;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.terminal-body {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  position: relative;
+}
+
+.screen {
+  display: none;
+  height: 100%;
+  flex-direction: column;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* Intro Screen */
+.ascii-art {
+  font-size: 0.6rem;
+  line-height: 1.1;
+  text-align: center;
+  margin-bottom: 2rem;
+  text-shadow: 0 0 10px var(--terminal-green);
+}
+
+.typing-container p {
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+  opacity: 0;
+}
+
+.typing-container p.typing-text,
+.system-status p.typing-text {
+  animation: fadeIn 0.5s forwards;
+}
+
+.delayed-1 {
+  animation-delay: 1s !important;
+}
+
+.delayed-2 {
+  animation-delay: 2s !important;
+}
+
+.delayed-3 {
+  animation-delay: 3s !important;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cmatrix-window {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+
+  width: 100%;
+  max-width: 800px;
+  height: 350px;
+  margin: 10px auto;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+
+#matrix-canvas {
+  flex: 1;
+  width: 100%;
+}
+
+
+/* Recovery Sequence Styles */
+.recovery-container {
+  display: none;
+  width: 100%;
+  max-width: 400px;
+  margin: 20px auto;
+  text-align: center;
+}
+
+.recovery-bar-bg {
+  width: 100%;
+  height: 10px;
+  background: rgba(0, 255, 65, 0.1);
+  border: 1px solid var(--terminal-dim);
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: var(--terminal-green);
+  box-shadow: 0 0 10px var(--terminal-green);
+  transition: width 0.1s linear;
+}
+
+.decryption-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--terminal-green);
+  height: 1.2rem;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+
+/* Game Screen */
+.challenge-header {
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--accent-color);
+  padding-bottom: 10px;
+}
+
+.level-indicator {
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 5px;
+}
+
+.objective {
+  font-size: 0.9rem;
+  color: var(--terminal-dim);
+}
+
+.editor-container {
+  flex: 1;
+  display: flex;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--accent-color);
+  border-radius: 4px;
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.line-numbers {
+  padding: 10px 5px;
+  border-right: 1px solid var(--accent-color);
+  color: #444;
+  text-align: right;
+  user-select: none;
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+}
+
+#code-editor {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--terminal-green);
+  padding: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  resize: none;
+  outline: none;
+  line-height: normal;
+}
+
+.console {
+  height: 100px;
+  background: #000;
+  padding: 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  color: #aaa;
+  overflow-y: auto;
+  border: 1px solid #222;
+}
+
+/* Outro Screen */
+.birthday-card {
+  text-align: center;
+  animation: zoomIn 1s ease-out;
+}
+
+.glow-text {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  text-shadow: 0 0 20px var(--terminal-green), 0 0 40px var(--terminal-green);
+  animation: blink 2s infinite alternate;
+}
+
+.image-gallery {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.image-placeholder {
+  width: 250px;
+  height: 180px;
+  background: var(--accent-color);
+  border: 2px solid var(--terminal-green);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.image-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.celebration-text {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.cake-art {
+  color: var(--terminal-dim);
+  line-height: 1.2;
+  display: inline-block;
+  text-align: left;
+}
+
+/* Buttons */
+.glow-btn {
+  background: transparent;
+  border: 1px solid var(--terminal-green);
+  color: var(--terminal-green);
+  padding: 12px 24px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 10px;
+}
+
+.glow-btn:disabled {
+  border-color: #444;
+  color: #444;
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+
+.action-bar {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.tip-container {
+  position: relative;
+  display: inline-block;
+}
+
+.tip-btn {
+  background: transparent;
+  border: 1px solid rgba(0, 255, 65, 0.2);
+  color: rgba(0, 255, 65, 0.3);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  transition: all 0.3s ease;
+}
+
+.tip-btn:hover {
+  color: rgba(0, 255, 65, 0.8);
+  border-color: rgba(0, 255, 65, 0.6);
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
+}
+
+.tip-tooltip {
+  visibility: hidden;
+  width: 250px;
+  background-color: rgba(0, 20, 0, 0.95);
+  color: #00ff41;
+  text-align: center;
+  padding: 8px;
+  border: 1px solid #00ff41;
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  font-size: 0.8rem;
+  z-index: 10;
+  pointer-events: none;
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.2);
+}
+
+/* Show tooltip on button hover OR active */
+.tip-btn:hover+.tip-tooltip,
+.tip-btn:active+.tip-tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+#restart-btn {
+  margin: 20px auto;
+  display: block;
+  width: 200px;
+  font-size: 0.9rem;
+}
+
+/* Adjust outro screen to center everything better */
+#final-birthday-card {
+  text-align: center;
+}
+
+.glow-btn:hover {
+  background: var(--terminal-green);
+  color: var(--bg-color);
+  box-shadow: 0 0 20px var(--terminal-green);
+}
+
+#conclusion-screen .terminal-body {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+.assembly-code-container {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  border-radius: 5px;
+  border-left: 3px solid var(--terminal-green);
+  margin: 20px 0;
+}
+
+.assembly-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  color: #ddd;
+  line-height: 1.5;
+  margin: 0;
+  text-align: left;
+}
+
+.final-console {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid #333;
+  padding: 15px;
+  margin-top: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+}
+
+#final-console-output {
+  color: var(--terminal-dim);
+  width: 100%;
+}
+
+.action-bar.centered {
+  justify-content: center;
+  margin-top: 30px;
+}
+
+@keyframes blink {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.7;
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Progress bar animation for "compiling" */
+.compiling-bar {
+  width: 100%;
+  height: 4px;
+  background: #222;
+  margin-top: 10px;
+  border-radius: 2px;
+  overflow: hidden;
+  display: none;
+}
+
+.progress {
+  width: 0%;
+  height: 100%;
+  background: var(--terminal-green);
+  transition: width 0.1s linear;
+}
